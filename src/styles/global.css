@@ -1,0 +1,18 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+/* The same tokens as the web app (credda-web/src/index.css). */
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #ffffff;
+  --color-subtle: #f7f7f7;
+  --color-line: #dddddd;
+  --color-ink: #222222;
+  --color-ink-muted: #6a6a6a;
+  --color-primary: #0d9488;
+  --color-primary-hover: #0b7d73;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+}

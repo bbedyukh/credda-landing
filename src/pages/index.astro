@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+
+const APP_URL = 'https://app.credda.app';
+---
+
+<Base title="Credda — tu reputación, verificada" description="Calificá y que te califiquen después de cada trato: compras, ventas y servicios entre personas verificadas.">
+  <header class="border-line border-b">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:h-20 lg:px-10">
+      <a href="/" class="text-primary text-xl font-bold tracking-tight">credda</a>
+      <a href={`${APP_URL}/ingresar`} class="hover:bg-subtle rounded-full px-4 py-2.5 text-sm font-medium">Ingresar</a>
+    </div>
+  </header>
+  <main class="mx-auto max-w-6xl px-6 py-16 md:py-24 lg:px-10">
+    <h1 class="max-w-2xl text-4xl font-semibold tracking-tight md:text-6xl">Tu reputación, verificada, en cada trato.</h1>
+    <p class="text-ink-muted mt-5 max-w-xl text-lg">
+      Después de comprar, vender o contratar, las dos partes se califican. Solo personas verificadas, solo tratos reales.
+    </p>
+    <a href={`${APP_URL}/registro`} class="bg-primary hover:bg-primary-hover mt-8 inline-flex h-12 items-center rounded-lg px-6 font-semibold text-white">Crear cuenta</a>
+  </main>
+</Base>
