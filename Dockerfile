@@ -5,13 +5,16 @@ FROM node:24-alpine AS build
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
+# pnpm through corepack, at the version package.json pins (packageManager).
+RUN corepack enable
 
-RUN npm ci --no-audit --no-fund
+COPY package.json pnpm-lock.yaml ./
+
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 
-RUN npm run build
+RUN pnpm build
 
 
 # ---------- Runtime stage ----------
