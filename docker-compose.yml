@@ -1,0 +1,25 @@
+# Production: runs the published landing image (nginx serving the static site). The server's own
+# nginx (TLS) points credda.app at the port published below (deploy/credda.app.nginx.conf).
+# Deploy: build-docker.ps1 → on the server `docker compose pull && docker compose up -d`.
+name: credda-landing
+
+services:
+  landing:
+    image: ghcr.io/bbedyukh/credda-landing:latest
+    # Private package of GitHub's Container registry: `docker login ghcr.io` on the server (read:packages token).
+    container_name: credda-landing
+    restart: unless-stopped
+
+    environment:
+      TZ: ${TZ:-America/Argentina/Buenos_Aires}
+
+    ports:
+      - "127.0.0.1:${LANDING_PORT:-8182}:80"
+
+    healthcheck:
+      # By 127.0.0.1, not localhost: nginx only listens on IPv4 and localhost resolves to ::1 first.
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
